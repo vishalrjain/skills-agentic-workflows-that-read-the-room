@@ -22,7 +22,7 @@ tools:
   web-fetch: true
 safe-outputs:
   create-pull-request:
-    title-prefix: "[github-info] "
+    title-prefix: "[github-info]"
     reviewers: [mona]
     draft: false
     allowed-files:
