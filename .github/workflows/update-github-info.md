@@ -50,4 +50,4 @@ configured `create-pull-request` safe output; never write directly to the
 default branch or use another write mechanism. If no useful new information
 is available or the page needs no change, call `noop` with a brief reason. If
 any required source cannot be fetched, do not guess; call
-`report_incomplete` with the failure.
+`report_incomplete` with the failure. 
