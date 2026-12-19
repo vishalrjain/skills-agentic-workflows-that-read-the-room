@@ -19,7 +19,7 @@ network:
     - github.com
 tools:
   edit: true
-  web-fetch: true
+  web-fetch: {}
 safe-outputs:
   create-pull-request:
     title-prefix: "[github-info]"
