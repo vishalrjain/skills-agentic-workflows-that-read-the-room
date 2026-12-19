@@ -66,6 +66,7 @@ a {
 .story-grid,
 .feature-band,
 .updates,
+.submission,
 .closing-callout {
   margin-top: 28px;
 }
@@ -143,6 +144,12 @@ a {
   font-weight: 700;
   text-decoration: none;
   transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.button {
+  border: 0;
+  cursor: pointer;
+  font: inherit;
 }
 
 .button:hover,
@@ -385,6 +392,79 @@ a {
 .pill--gold {
   background: rgba(255, 206, 92, 0.2);
   color: #8b6100;
+}
+
+.submission__panel {
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 36px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(242, 244, 255, 0.88));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.submission-form,
+.submission-result {
+  display: grid;
+  gap: 16px;
+  max-width: 850px;
+}
+
+.submission-form label,
+.submission-result label {
+  display: grid;
+  gap: 8px;
+  font-weight: 700;
+}
+
+.submission-form input,
+.submission-form textarea,
+.submission-result textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text);
+  background: var(--surface-strong);
+  font: inherit;
+}
+
+.submission-form textarea,
+.submission-result textarea {
+  min-height: 220px;
+  resize: vertical;
+}
+
+.submission-form input:focus,
+.submission-form textarea:focus,
+.submission-result textarea:focus {
+  outline: 3px solid rgba(107, 77, 255, 0.24);
+  border-color: var(--violet);
+}
+
+.submission-form__optional {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.submission-result {
+  margin-top: 28px;
+}
+
+.submission [hidden] {
+  display: none;
+}
+
+.submission-result__status {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.submission-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
 @media (max-width: 960px) {

@@ -298,6 +298,7 @@ const highlights = [
         <div class="hero__actions">
           <a class="button button--primary" href="#latest-release">See latest release</a>
           <a class="button button--ghost" href="#recent-updates">Browse fresh updates</a>
+          <a class="button button--ghost" href="#submit-blog">Submit a blog post</a>
         </div>
 
         <div class="mini-stats">
@@ -451,6 +452,61 @@ const highlights = [
       </div>
     </section>
 
+    <section class="submission" id="submit-blog">
+      <div class="submission__panel">
+        <div class="section-heading">
+          <span class="eyebrow">Share your perspective</span>
+          <h2>Submit a blog post</h2>
+          <p>
+            Prepare a draft for review by the site maintainers. Your post is not published automatically: the
+            prepared submission opens as a GitHub issue for you to review and submit.
+          </p>
+        </div>
+
+        <form class="submission-form" id="blog-submission-form">
+          <label for="blog-title">
+            Post title
+            <input id="blog-title" name="title" type="text" maxlength="160" required />
+          </label>
+
+          <label for="blog-author">
+            Author <span class="submission-form__optional">(optional)</span>
+            <input id="blog-author" name="author" type="text" maxlength="100" autocomplete="name" />
+          </label>
+
+          <label for="blog-source">
+            Source URL <span class="submission-form__optional">(optional)</span>
+            <input id="blog-source" name="sourceUrl" type="url" />
+          </label>
+
+          <label for="blog-draft">
+            Full post draft
+            <textarea id="blog-draft" name="draft" rows="12" required></textarea>
+          </label>
+
+          <button class="button button--primary" type="submit">Prepare submission</button>
+        </form>
+
+        <div class="submission-result" id="blog-submission-result" hidden>
+          <label for="blog-issue-draft">Prepared issue description</label>
+          <textarea id="blog-issue-draft" rows="12" readonly></textarea>
+          <p class="submission-result__status" id="blog-submission-status" aria-live="polite"></p>
+          <div class="submission-result__actions">
+            <button class="button button--ghost" id="copy-blog-draft" type="button">Copy draft</button>
+            <a
+              class="button button--primary"
+              id="open-blog-issue"
+              href="https://github.com/vishalrjain/skills-agentic-workflows-that-read-the-room/issues/new"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open GitHub issue form
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="closing-callout">
       <div class="closing-callout__copy">
         <span class="eyebrow">Mona’s publishing promise</span>
@@ -471,3 +527,66 @@ const highlights = [
     </section>
   </main>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#blog-submission-form');
+  const result = document.querySelector<HTMLDivElement>('#blog-submission-result');
+  const draftOutput = document.querySelector<HTMLTextAreaElement>('#blog-issue-draft');
+  const status = document.querySelector<HTMLParagraphElement>('#blog-submission-status');
+  const copyButton = document.querySelector<HTMLButtonElement>('#copy-blog-draft');
+  const issueLink = document.querySelector<HTMLAnchorElement>('#open-blog-issue');
+
+  if (form && result && draftOutput && status && copyButton && issueLink) {
+    form.addEventListener('input', () => {
+      result.hidden = true;
+    });
+
+    async function copyDraft() {
+      try {
+        await navigator.clipboard.writeText(draftOutput.value);
+        status.textContent = 'Draft copied. Paste it into the GitHub issue description before submitting.';
+      } catch {
+        status.textContent = 'Clipboard access is unavailable. Copy the prepared text above, then paste it into the GitHub issue description.';
+      }
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+
+      const formData = new FormData(form);
+      const title = String(formData.get('title') ?? '').trim();
+      const author = String(formData.get('author') ?? '').trim();
+      const sourceUrl = String(formData.get('sourceUrl') ?? '').trim();
+      const draft = String(formData.get('draft') ?? '').trim();
+
+      if (!title || !draft) {
+        draftOutput.value = '';
+        issueLink.hidden = true;
+        result.hidden = false;
+        status.textContent = 'Enter a post title and full draft. Neither field can contain only whitespace.';
+        return;
+      }
+
+      const details = [
+        '## Blog post submission',
+        '',
+        `**Author:** ${author || 'Not provided'}`,
+        `**Source URL:** ${sourceUrl || 'Not provided'}`,
+        '',
+        '## Full post draft',
+        '',
+        draft,
+      ].join('\n');
+
+      draftOutput.value = details;
+      const issueUrl = new URL(issueLink.href);
+      issueUrl.searchParams.set('title', `[Blog submission] ${title}`);
+      issueLink.href = issueUrl.toString();
+      issueLink.hidden = false;
+      result.hidden = false;
+      await copyDraft();
+    });
+
+    copyButton.addEventListener('click', copyDraft);
+  }
+</script>
